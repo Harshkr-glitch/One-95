@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+body {
+  background: radial-gradient(
+    circle at left,
+    #081523,
+    #000 45%,
+    #220607
+  );
+  color: #e7d7a3;
+  overflow: hidden;
+}
+body {
+  background: radial-gradient(
+    circle at left,
+    #0a1a2a,
+    #050505 45%,
+    #2a0a0a
+  );
+  color: #eadfb2; /* slightly brighter gold */
+}
+
+.coming-soon {
+  font-size: clamp(2.4rem, 5.2vw, 3.8rem);
+  letter-spacing: 0.25em;
+  font-weight: 400;
+  opacity: 0.75;
+  margin-bottom: 1.2rem;
+
+  color: #eadfb2;
+
+  /* Base glow (very subtle) */
+  text-shadow:
+    0 0 6px rgba(234, 223, 178, 0.12),
+    0 0 16px rgba(234, 223, 178, 0.06);
+
+  transition:
+    text-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease;
+}
+
+.coming-soon:hover {
+  opacity: 0.95;
+
+  text-shadow:
+    0 0 14px rgba(234, 223, 178, 0.35),
+    0 0 36px rgba(234, 223, 178, 0.18);
+}
+
+
+
+.tagline {
+  font-family: var(--font-satoshi);
+  font-size: 0.95rem;
+  line-height: 1.9; /* slightly tighter */
+  opacity: 0.7;
+
+  margin-bottom: 1.4rem; /* controlled gap */
+  font-variation-settings: "wght" 380;
+}
+
+
+
+/* Film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(255,255,255,0.08) 0,
+      rgba(255,255,255,0.08) 1px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 3px
+    );
+  animation: grainShift 1.2s steps(2) infinite;
+}
+
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-1%, 1%); }
+  50% { transform: translate(1%, -1%); }
+  75% { transform: translate(-1%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+
+.notify-cta {
+  margin-top: 0;
+  padding: 12px 26px; /* reduced */
+
+  font-family: var(--font-satoshi);
+  font-size: 0.7rem; /* reduced */
+  letter-spacing: 0.26em; /* tighter */
+  text-transform: uppercase;
+  font-variation-settings: "wght" 420;
+
+  color: #1a1a1a;
+  background: rgba(234, 223, 178, 0.9);
+  border-radius: 999px;
+
+  opacity: 0.92;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.45s ease,
+    opacity 0.45s ease;
+}
+
+
+.notify-cta:hover {
+  opacity: 1;
+  background: rgba(234, 223, 178, 1);
+
+  box-shadow:
+    0 0 12px rgba(234, 223, 178, 0.28),
+    0 0 28px rgba(234, 223, 178, 0.15);
+
+  transform: translateY(-1px);
+}
+
+
+.notify-cta:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(234, 223, 178, 0.4),
+    0 0 24px rgba(234, 223, 178, 0.3);
+}
+
+.contact-email {
+  position: fixed;
+  bottom: 26px;
+  right: 28px;
+  z-index: 60;
+
+  font-family: var(--font-satoshi);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  font-variation-settings: "wght" 380;
+
+  color: rgba(234, 223, 178, 0.6);
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    color 0.4s ease,
+    text-shadow 0.4s ease,
+    opacity 0.4s ease;
+  
+  bottom: 22px;
+  right: 24px;
+
+}
+
+.contact-email:hover {
+  color: rgba(234, 223, 178, 0.95);
+
+  text-shadow:
+    0 0 10px rgba(234, 223, 178, 0.35),
+    0 0 24px rgba(234, 223, 178, 0.18);
+}
+
+.footer-credit {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+
+  font-family: var(--font-satoshi);
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  font-variation-settings: "wght" 360;
+
+  color: rgba(234, 223, 178, 0.55);
+  user-select: none;
+  cursor: default;
+
+  transition:
+    color 0.4s ease,
+    text-shadow 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.footer-credit:hover {
+  color: rgba(234, 223, 178, 0.9);
+
+  text-shadow:
+    0 0 10px rgba(234, 223, 178, 0.3),
+    0 0 22px rgba(234, 223, 178, 0.16);
+}
+
+/* =========================
+   Mobile Responsiveness
+   ========================= */
+@media (max-width: 768px) {
+    .coming-soon {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+    letter-spacing: 0.28em;
+    margin-bottom: 1rem;
+  }
+
+    .contact-email {
+    display: none;
+  }
+
+    .footer-credit {
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    bottom: 18px;
+    opacity: 0.5;
+  }
+
+  @media (hover: none) {
+  .coming-soon:hover,
+  .notify-cta:hover,
+  .footer-credit:hover {
+    text-shadow: none;
+    transform: none;
+  }
+}
+}
